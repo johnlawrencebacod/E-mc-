@@ -1,0 +1,686 @@
+/* ========== LOGIN PAGE ========== */
+.login-page,
+.login-page * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Inter', Arial, sans-serif;
+  color: #1f2f40;
+  background: #f2f8fd;
+}
+
+/* Left panel: logo and text at the lower left */
+.login-page .login-left {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 44.5%;
+  padding: 56px;
+  background:
+    linear-gradient(
+      to top,
+      rgba(10, 37, 68, 0.95) 0%,
+      rgba(10, 37, 68, 0.8) 40%,
+      rgba(10, 37, 68, 0.1) 85%
+    ),
+    linear-gradient(rgba(10, 37, 68, 0.2), rgba(10, 37, 68, 0.2)),
+    url('pasigBFP.png') center top / cover no-repeat,
+    #0a2544;
+}
+
+.login-page .login-left::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 5px;
+  height: 100%;
+  background: #e8702a;
+}
+
+.login-page .login-brand {
+  max-width: 340px;
+  color: #ffffff;
+}
+
+.login-page .login-logo {
+  display: block;
+  width: 112px;
+  height: 124px;
+  margin-bottom: 24px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.login-page .login-left h1 {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: clamp(32px, 2.7vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.login-page .login-city {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffb787;
+}
+
+.login-page .login-tagline {
+  max-width: 260px;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #dce8f5;
+}
+
+/* Right panel */
+.login-page .login-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background:
+    /* orange stripe */
+    linear-gradient(
+      135deg,
+      transparent calc(100% - 150px),
+      #e8702a calc(100% - 149px),
+      #e8702a calc(100% - 130px),
+      transparent calc(100% - 129px)
+    ),
+    /* navy corner */
+    linear-gradient(
+      135deg,
+      transparent calc(100% - 110px),
+      #0a2544 calc(100% - 109px)
+    ),
+    /* blue glow at the top right */
+    radial-gradient(circle at 100% 0%, rgba(36, 97, 156, 0.45) 0%, transparent 50%),
+    /* light blue base */
+    linear-gradient(160deg, #eaf3fb 0%, #bfd6ec 100%);
+}
+
+.login-page .login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px;
+  background: #ffffff;
+  border: 1px solid #dce6f0;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(23, 63, 102, 0.13);
+}
+
+.login-page .login-card h2 {
+  margin-bottom: 24px;
+  font-size: 28px;
+  color: #173f66;
+}
+
+/* Fields */
+.login-page .login-field {
+  margin-bottom: 20px;
+}
+
+.login-page .login-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #173f66;
+}
+
+.login-page .login-field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid #8a9aab;
+  border-radius: 8px;
+}
+
+.login-page .login-field input:focus {
+  outline: none;
+  border-color: #24619c;
+  box-shadow: 0 0 0 3px rgba(36, 97, 156, 0.2);
+}
+
+.login-page .password-box {
+  position: relative;
+}
+
+.login-page .password-box input {
+  padding-right: 50px;
+}
+
+.login-page .eye {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 44px;
+  color: #3d5166;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.login-page .eye .slash {
+  display: none;
+}
+
+.login-page .eye.showing .slash {
+  display: block;
+}
+
+/* Options */
+.login-page .login-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.login-page .login-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.login-page .login-options input {
+  width: 17px;
+  height: 17px;
+  accent-color: #24619c;
+}
+
+.login-page .link-button,
+.login-page .login-help a {
+  font: inherit;
+  font-weight: 600;
+  color: #24619c;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.login-page .link-button:hover,
+.login-page .login-help a:hover {
+  text-decoration: underline;
+}
+
+/* Sign in button */
+.login-page .sign-in {
+  width: 100%;
+  height: 48px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #24619c;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-page .sign-in:hover {
+  background: #1b4f82;
+}
+
+.login-page .sign-in:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.login-page button:focus-visible,
+.login-page a:focus-visible {
+  outline: 3px solid #8dbbe6;
+  outline-offset: 2px;
+}
+
+/* Messages */
+.login-page .login-message {
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: center;
+  color: #52657a;
+}
+
+.login-page .login-message:empty {
+  display: none;
+}
+
+.login-page .login-message.error {
+  color: #b3261e;
+}
+
+.login-page .login-message.success {
+  color: #1e6b3a;
+}
+
+/* Notice and footer */
+.login-page .login-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #52657a;
+  background: #f2f8fd;
+  border-radius: 8px;
+}
+
+.login-page .login-notice svg {
+  flex-shrink: 0;
+  color: #24619c;
+}
+
+.login-page .login-help {
+  margin-top: 20px;
+  padding-top: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: center;
+  color: #52657a;
+  border-top: 1px solid #dce6f0;
+}
+
+.login-page .login-copyright {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #173f66;
+}
+
+/* Simpler right panel on smaller screens */
+@media (max-width: 1100px) {
+  .login-page .login-right {
+    background: linear-gradient(160deg, #eaf3fb 0%, #bfd6ec 100%);
+  }
+}
+
+/* Phones and small tablets */
+@media (max-width: 800px) {
+  .login-page {
+    flex-direction: column;
+  }
+
+  .login-page .login-left {
+    width: 100%;
+    min-height: 260px;
+    padding: 24px;
+  }
+
+  .login-page .login-left::after {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+  }
+
+  .login-page .login-logo {
+    width: 64px;
+    height: 72px;
+    margin-bottom: 12px;
+  }
+
+  .login-page .login-city {
+    margin-top: 4px;
+    font-size: 16px;
+  }
+
+  .login-page .login-tagline {
+    display: none;
+  }
+
+  .login-page .login-card {
+    padding: 28px 22px;
+  }
+}
+
+/* ========== REGISTER PAGE ========== */
+.register-page,
+.register-page * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.register-page {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  height: 100vh;
+  padding: 32px 6vw;
+  font-family: 'Inter', Arial, sans-serif;
+  color: #1f2f40;
+  background:
+    linear-gradient(to right, rgba(10, 37, 68, 0.88) 0%, rgba(10, 37, 68, 0.45) 100%),
+    url('RegPNG.png') center / cover no-repeat fixed,
+    #0a2544;
+}
+
+/* Brand */
+.register-page .register-brand {
+  flex: 1;
+  text-align: center;
+  color: #ffffff;
+}
+
+.register-page .register-brand h1 {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: clamp(64px, 9vw, 150px);
+  line-height: 1;
+  color: #f26a35;
+}
+
+.register-page .register-brand p {
+  margin-top: 8px;
+  font-size: 20px;
+}
+
+/* Card: the title stays in place and the form scrolls */
+.register-page .register-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 620px;
+  max-height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(6, 22, 42, 0.35);
+}
+
+.register-page .register-header {
+  padding: 28px 36px 18px;
+  border-bottom: 1px solid #dce6f0;
+}
+
+.register-page .register-header h2 {
+  font-size: 26px;
+  color: #173f66;
+}
+
+.register-page .register-header p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #52657a;
+}
+
+.register-page .register-scroll {
+  overflow-y: auto;
+  padding: 24px 36px 28px;
+  scrollbar-color: #8fb0d0 #eef4fa;
+}
+
+.register-page h3 {
+  margin-bottom: 14px;
+  font-size: 16px;
+  color: #24619c;
+}
+
+.register-page .register-field + h3,
+.register-page .register-grid + h3,
+.register-page .register-roles + h3 {
+  margin-top: 28px;
+}
+
+/* Fields */
+.register-page .register-grid {
+  display: grid;
+  gap: 0 14px;
+}
+
+.register-page .three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.register-page .two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.register-page .register-field {
+  margin-bottom: 16px;
+}
+
+.register-page .register-field label,
+.register-page .register-roles legend {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #173f66;
+}
+
+.register-page .register-field label span {
+  font-weight: 400;
+  color: #52657a;
+}
+
+.register-page .register-field input,
+.register-page .register-field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  color: #1f2f40;
+  background: #ffffff;
+  border: 1px solid #8a9aab;
+  border-radius: 8px;
+}
+
+.register-page .register-field input:focus,
+.register-page .register-field select:focus {
+  outline: none;
+  border-color: #24619c;
+  box-shadow: 0 0 0 3px rgba(36, 97, 156, 0.2);
+}
+
+/* Role */
+.register-page .register-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border: none;
+}
+
+.register-page .register-roles label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
+  white-space: nowrap;
+  border: 1px solid #8a9aab;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.register-page .register-roles label:has(input:checked) {
+  background: #eef5fc;
+  border-color: #24619c;
+}
+
+.register-page input[type="radio"],
+.register-page input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #24619c;
+}
+
+/* Password */
+.register-page .register-password {
+  position: relative;
+}
+
+.register-page .register-password input {
+  padding-right: 48px;
+}
+
+.register-page .eye {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: #3d5166;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.register-page .eye .slash {
+  display: none;
+}
+
+.register-page .eye.showing .slash {
+  display: block;
+}
+
+/* Terms, button and messages */
+.register-page .register-terms {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 4px 0 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.register-page a {
+  font-weight: 600;
+  color: #24619c;
+  text-decoration: none;
+}
+
+.register-page a:hover {
+  text-decoration: underline;
+}
+
+.register-page .register-button {
+  width: 100%;
+  height: 48px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #24619c;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.register-page .register-button:hover {
+  background: #1b4f82;
+}
+
+.register-page .register-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.register-page button:focus-visible,
+.register-page a:focus-visible,
+.register-page input[type="radio"]:focus-visible,
+.register-page input[type="checkbox"]:focus-visible {
+  outline: 3px solid #8dbbe6;
+  outline-offset: 2px;
+}
+
+.register-page .register-message {
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: center;
+  color: #52657a;
+}
+
+.register-page .register-message:empty {
+  display: none;
+}
+
+.register-page .register-message.error {
+  color: #b3261e;
+}
+
+.register-page .register-message.success {
+  color: #1e6b3a;
+}
+
+.register-page .register-notice {
+  margin-top: 16px;
+  padding: 12px;
+  font-size: 13px;
+  text-align: center;
+  color: #52657a;
+  background: #f2f8fd;
+  border-radius: 8px;
+}
+
+.register-page .register-login {
+  margin-top: 16px;
+  font-size: 14px;
+  text-align: center;
+  color: #52657a;
+}
+
+/* Tablets and phones: the whole page scrolls */
+@media (max-width: 1000px) {
+  .register-page {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 24px;
+    height: auto;
+    min-height: 100vh;
+    padding: 28px 16px;
+  }
+
+  .register-page .register-brand {
+    flex: none;
+  }
+
+  .register-page .register-card {
+    max-height: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .register-page .three,
+  .register-page .two {
+    grid-template-columns: 1fr;
+  }
+
+  .register-page .register-roles {
+    flex-direction: column;
+  }
+
+  .register-page .register-roles label {
+    flex: none;
+  }
+
+  .register-page .register-header,
+  .register-page .register-scroll {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
