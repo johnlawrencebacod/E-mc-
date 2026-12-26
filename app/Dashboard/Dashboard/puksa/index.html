@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PUKSA | Command center</title>
+  <link rel="stylesheet" type="text/css" href="./style.css">
+</head>
+<body>
+<aside>
+  <div class="brand">🔥 <div><b>PUKSA</b><small>BFP Pasig Central Fire Station</small></div></div>
+  <h4>Operations</h4>
+    <a href="?section=dashboard" data-section="dashboard" class="active" aria-current="page">Dashboard</a>
+    <a href="?section=dispatch" data-section="dispatch">Dispatch</a>
+    <a href="?section=incidents" data-section="incidents">Incidents</a>
+    <a href="?section=call-monitoring" data-section="call-monitoring">Call monitoring</a>
+    <a href="?section=communication-log" data-section="communication-log">Communication log</a>
+  <h4>Resources</h4>
+    <a href="?section=personnel" data-section="personnel">Personnel</a>
+    <a href="?section=vehicles" data-section="vehicles">Vehicles</a>
+    <a href="?section=equipment" data-section="equipment">Equipment</a>
+    <a href="?section=volunteers" data-section="volunteers">Volunteers</a>
+  <h4>Records</h4>
+    <a href="?section=reports" data-section="reports">Reports</a>
+    <a href="?section=analytics" data-section="analytics">Analytics</a>
+    <a href="?section=documents" data-section="documents">Documents</a>
+    <a href="?section=citizen-reports" data-section="citizen-reports">Citizen reports</a>
+    <a href="?section=checklists" data-section="checklists">Checklists</a>
+  <h4>System</h4>
+    <a href="?section=settings" data-section="settings">Settings</a>
+  <div class="status">● Station online<small>Pasig City · NCR</small></div>
+</aside>
+
+<div class="page">
+  <header>
+    <label class="header-search">
+      <span aria-hidden="true">⌕</span>
+      <input id="dashboardSearch" type="search" placeholder="Search incidents and notifications" autocomplete="off" aria-label="Search incidents and notifications">
+    </label>
+    <span class="time"><b>14:15 PHT</b><small>24 Dec 2026</small></span>
+    <span class="badge blue">Shift B</span>
+    <button class="btn primary" id="newIncident" type="button">+ New incident</button>
+    <button class="btn" id="bell" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="popup">🔔</button>
+    <span><b>S. Flores</b><small>Dispatcher</small></span>
+  </header>
+
+  <div class="popup hidden" id="popup" aria-hidden="true">
+    <div class="row"><h3>Notifications</h3><span class="badge blue" id="count">Loading…</span></div>
+    <small>Shift B · All times PHT</small>
+    <div id="notes"></div>
+    <div class="row">
+      <button class="btn" id="readAll" type="button">Mark all as read</button>
+      <button class="btn" id="close" type="button">Close</button>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <p class="crumb">Operations / Station command</p>
+    <h1>Command center</h1>
+    <small>Thursday, 24 December 2026 · Pasig Central Fire Station</small>
+
+    <div class="grid">
+      <section class="card">
+        <h3>Incident map</h3>
+        <small>Four open incidents across four barangays</small>
+        <svg viewBox="0 0 390 248" role="img" aria-label="Schematic incident map">
+          <path class="road" d="M0 70L390 20M0 150L390 90M0 230L390 170M60 0L130 248M190 0L250 248M290 0L350 248"/>
+          <path class="river" d="M0 160C80 180 100 100 190 115S290 70 390 115"/>
+          <path class="route" d="M107 68L135 90L150 118L180 143"/>
+          <text x="148" y="44" text-anchor="middle">ORTIGAS CENTER</text>
+          <text x="80" y="93" text-anchor="middle">SAN ANTONIO</text>
+          <text x="315" y="49" text-anchor="middle">ROSARIO</text>
+          <text x="153" y="125" text-anchor="middle">KAPITOLYO</text>
+          <text x="70" y="170" text-anchor="middle">PASIG RIVER</text>
+          <text x="227" y="197" text-anchor="middle">BAGONG ILOG</text>
+          <g id="pins"></g>
+        </svg>
+        <small>Pasig City / Incident locations are illustrative</small>
+      </section>
+
+      <section class="card">
+        <h3>Dispatch queue</h3>
+        <div id="queue"></div>
+        <p>Fleet readiness</p>
+        <h2>3 of 7 ready</h2>
+        <small>E-02, E-04 and A-01 are available.</small>
+      </section>
+    </div>
+
+    <button class="btn primary" id="viewDispatch" type="button">View dispatch queue</button>
+    <button class="btn" id="viewFleet" type="button">View fleet</button>
+  </main>
+</div>
+
+<dialog id="incidentDialog" aria-labelledby="incidentDialogTitle">
+  <form id="incidentForm">
+    <h2 id="incidentDialogTitle">Create incident</h2>
+    <label for="incidentType">Incident type</label>
+    <input id="incidentType" name="type" required maxlength="80" placeholder="e.g. Structure fire">
+    <label for="incidentLocation">Location / barangay</label>
+    <input id="incidentLocation" name="location" required maxlength="120" placeholder="e.g. San Antonio">
+    <div class="row dialog-actions">
+      <button class="btn" id="cancelIncident" type="button">Cancel</button>
+      <button class="btn primary" type="submit">Create incident</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>

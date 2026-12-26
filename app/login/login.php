@@ -4,19 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login</title>
-  <link href="https:
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" type="text/css" href="./style.css">
 </head>
 <body class="login-page">
 
   <section class="login-left">
-  <div class="login-brand">
-    <img class="login-logo" src="logoBFP.png" alt="Pasig Alert BFP logo">
-    <h1>Bureau of Fire Protection</h1>
-    <p class="login-city">Pasig City</p>
-    <p class="login-tagline">Fire and emergency response management system</p>
-  </div>
-</section>
+    <div class="login-brand">
+      <img class="login-logo" src="logoBFP.png" alt="Pasig Alert BFP logo">
+    </div>
+  </section>
 
   <main class="login-right">
     <div class="login-card">
@@ -24,14 +20,14 @@
 
       <form id="loginForm" method="post">
         <div class="login-field">
-          <label for="email">Email</label>
-          <input type="email" id="email" placeholder="admin@example.com" autocomplete="username" required>
+          <label for="email">Username or email</label>
+          <input type="text" id="email" name="email" placeholder="admin@example.com" autocomplete="username" required>
         </div>
 
         <div class="login-field">
           <label for="password">Password</label>
           <div class="password-box">
-            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
             <button type="button" class="eye" id="togglePassword" aria-label="Show password">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
@@ -60,11 +56,10 @@
 
       <div class="login-help">
         <p>Need access? Contact the station administrator.</p>
-        <a href="register.php">Create an account</a>
       </div>
     </div>
 
-    <p class="login-copyright">© 2026 Puksa · BFP Pasig Central Station</p>
+    <p class="login-copyright">© 2018 Puksa · BFP Pasig Central Station</p>
   </main>
 
   <script type="module">

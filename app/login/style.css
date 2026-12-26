@@ -18,65 +18,32 @@
 .login-page .login-left {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  width: 44.5%;
-  padding: 56px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 43.2%;
+  padding: 24px;
   background:
-    linear-gradient(
-      to top,
-      rgba(10, 37, 68, 0.95) 0%,
-      rgba(10, 37, 68, 0.8) 40%,
-      rgba(10, 37, 68, 0.1) 85%
-    ),
-    linear-gradient(rgba(10, 37, 68, 0.2), rgba(10, 37, 68, 0.2)),
+    linear-gradient(rgba(10, 37, 68, 0.18), rgba(10, 37, 68, 0.18)),
     url('pasigBFP.png') center top / cover no-repeat,
     #0a2544;
 }
 
 .login-page .login-left::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 5px;
-  height: 100%;
-  background: #e8702a;
+  content: none;
 }
 
 .login-page .login-brand {
-  max-width: 340px;
+  max-width: none;
   color: #ffffff;
 }
 
 .login-page .login-logo {
   display: block;
-  width: 112px;
-  height: 124px;
-  margin-bottom: 24px;
+  width: clamp(76px, 8.5vw, 112px);
+  height: auto;
+  margin: 0;
   object-fit: contain;
   object-position: left center;
-}
-
-.login-page .login-left h1 {
-  font-family: 'Crimson Text', Georgia, serif;
-  font-size: clamp(32px, 2.7vw, 48px);
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.login-page .login-city {
-  margin-top: 10px;
-  font-size: 20px;
-  font-weight: 600;
-  color: #ffb787;
-}
-
-.login-page .login-tagline {
-  max-width: 260px;
-  margin-top: 16px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #dce8f5;
 }
 
 /* Right panel */
@@ -86,65 +53,47 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 32px 20px;
-  background:
-    /* orange stripe */
-    linear-gradient(
-      135deg,
-      transparent calc(100% - 150px),
-      #e8702a calc(100% - 149px),
-      #e8702a calc(100% - 130px),
-      transparent calc(100% - 129px)
-    ),
-    /* navy corner */
-    linear-gradient(
-      135deg,
-      transparent calc(100% - 110px),
-      #0a2544 calc(100% - 109px)
-    ),
-    /* blue glow at the top right */
-    radial-gradient(circle at 100% 0%, rgba(36, 97, 156, 0.45) 0%, transparent 50%),
-    /* light blue base */
-    linear-gradient(160deg, #eaf3fb 0%, #bfd6ec 100%);
+  padding: clamp(20px, 4vw, 32px) 20px;
+  background: #f1f5f7;
 }
 
 .login-page .login-card {
-  width: 100%;
+  width: 220px;
   max-width: 420px;
-  padding: 38px;
+  padding: 26px 28px 24px;
   background: #ffffff;
-  border: 1px solid #dce6f0;
-  border-radius: 18px;
-  box-shadow: 0 10px 28px rgba(23, 63, 102, 0.13);
+  border: 1px solid #e2e8ed;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(23, 63, 102, 0.12);
 }
 
 .login-page .login-card h2 {
-  margin-bottom: 24px;
-  font-size: 28px;
+  margin-bottom: clamp(12px, 1.5vw, 24px);
+  font-size: clamp(15px, 1.9vw, 28px);
   color: #173f66;
 }
 
 /* Fields */
 .login-page .login-field {
-  margin-bottom: 20px;
+  margin-bottom: clamp(10px, 1.4vw, 20px);
 }
 
 .login-page .login-field label {
   display: block;
-  margin-bottom: 8px;
-  font-size: 14px;
+  margin-bottom: clamp(4px, 0.55vw, 8px);
+  font-size: clamp(8px, 0.95vw, 14px);
   font-weight: 600;
   color: #173f66;
 }
 
 .login-page .login-field input {
   width: 100%;
-  height: 46px;
-  padding: 0 14px;
+  height: clamp(28px, 3.2vw, 46px);
+  padding: 0 clamp(8px, 1vw, 14px);
   font: inherit;
-  font-size: 15px;
-  border: 1px solid #8a9aab;
-  border-radius: 8px;
+  font-size: clamp(8px, 1.05vw, 15px);
+  border: 1px solid #c9d3dd;
+  border-radius: 5px;
 }
 
 .login-page .login-field input:focus {
@@ -158,7 +107,7 @@
 }
 
 .login-page .password-box input {
-  padding-right: 50px;
+  padding-right: clamp(32px, 3.5vw, 50px);
 }
 
 .login-page .eye {
@@ -168,8 +117,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 44px;
+  width: clamp(28px, 3.2vw, 46px);
+  height: clamp(26px, 3vw, 44px);
   color: #3d5166;
   background: none;
   border: none;
@@ -189,9 +138,9 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 20px;
-  font-size: 14px;
+  gap: clamp(5px, 0.7vw, 10px);
+  margin-bottom: clamp(10px, 1.4vw, 20px);
+  font-size: clamp(7px, 0.95vw, 14px);
 }
 
 .login-page .login-options label {
@@ -202,8 +151,8 @@
 }
 
 .login-page .login-options input {
-  width: 17px;
-  height: 17px;
+  width: clamp(10px, 1.2vw, 17px);
+  height: clamp(10px, 1.2vw, 17px);
   accent-color: #24619c;
 }
 
@@ -226,13 +175,14 @@
 /* Sign in button */
 .login-page .sign-in {
   width: 100%;
-  height: 48px;
+  height: clamp(28px, 3.35vw, 48px);
   font: inherit;
+  font-size: clamp(8px, 1vw, 15px);
   font-weight: 600;
   color: #ffffff;
   background: #24619c;
   border: none;
-  border-radius: 8px;
+  border-radius: 5px;
   cursor: pointer;
 }
 
@@ -275,14 +225,14 @@
 .login-page .login-notice {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 20px;
-  padding: 14px;
-  font-size: 13px;
-  line-height: 1.5;
+  gap: clamp(6px, 0.8vw, 12px);
+  margin-top: clamp(10px, 1.4vw, 20px);
+  padding: clamp(7px, 1vw, 14px);
+  font-size: clamp(7px, 0.88vw, 13px);
+  line-height: 1.35;
   color: #52657a;
   background: #f2f8fd;
-  border-radius: 8px;
+  border-radius: 5px;
 }
 
 .login-page .login-notice svg {
@@ -291,18 +241,18 @@
 }
 
 .login-page .login-help {
-  margin-top: 20px;
-  padding-top: 20px;
-  font-size: 14px;
-  line-height: 1.8;
+  margin-top: clamp(10px, 1.4vw, 20px);
+  padding-top: clamp(8px, 1.2vw, 20px);
+  font-size: clamp(7px, 0.95vw, 14px);
+  line-height: 1.4;
   text-align: center;
   color: #52657a;
   border-top: 1px solid #dce6f0;
 }
 
 .login-page .login-copyright {
-  margin-top: 24px;
-  font-size: 12px;
+  margin-top: clamp(12px, 1.7vw, 24px);
+  font-size: clamp(6px, 0.82vw, 12px);
   color: #173f66;
 }
 
@@ -336,15 +286,6 @@
     width: 64px;
     height: 72px;
     margin-bottom: 12px;
-  }
-
-  .login-page .login-city {
-    margin-top: 4px;
-    font-size: 16px;
-  }
-
-  .login-page .login-tagline {
-    display: none;
   }
 
   .login-page .login-card {
