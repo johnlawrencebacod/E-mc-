@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register</title>
-  <link href="https:
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="register-page">
@@ -135,91 +135,131 @@
 
   <script type="module">
     import { auth, db } from "./firebase.js";
-    import { createUserWithEmailAndPassword, deleteUser, signOut } from "https:
-    import { doc, setDoc, serverTimestamp } from "https:
+    import { createUserWithEmailAndPassword, deleteUser, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    const el = (id) => document.getElementById(id);
-    const val = (id) => el(id).value.trim();
-    const form = el("registerForm");
+    const message = document.getElementById("message");
+    const registerButton = document.getElementById("registerButton");
 
-    const errors = {
-      "auth/email-already-in-use": "This email already has an account. Try signing in.",
-      "auth/invalid-email": "Enter a valid email address.",
-      "auth/weak-password": "Choose a stronger password.",
-      "auth/network-request-failed": "No connection. Check your internet and try again.",
-      "permission-denied": "Your account could not be saved. Contact the administrator."
-    };
-
-    function showMessage(text, type = "") {
-      el("message").textContent = text;
-      el("message").className = `register-message ${type}`;
-      el("message").scrollIntoView({ block: "nearest" });
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "register-message " + type;
+      message.scrollIntoView({ block: "nearest" });
     }
 
-    
-    el("birthdate").max = new Date().toLocaleDateString("en-CA");
-
-    
-    const ranks = [...el("rankList").options].map((option) => option.value);
-    function checkRank() {
-      const ok = !val("rank") || ranks.includes(val("rank"));
-      el("rank").setCustomValidity(ok ? "" : "Choose a rank from the list.");
+    function getErrorMessage(code) {
+      if (code == "auth/email-already-in-use") {
+        return "This email already has an account. Try signing in.";
+      } else if (code == "auth/invalid-email") {
+        return "Enter a valid email address.";
+      } else if (code == "auth/weak-password") {
+        return "Choose a stronger password.";
+      } else if (code == "auth/network-request-failed") {
+        return "No connection. Check your internet and try again.";
+      } else if (code == "permission-denied") {
+        return "Your account could not be saved. Contact the administrator.";
+      } else {
+        return "Something went wrong. Please try again.";
+      }
     }
-    el("rank").addEventListener("input", checkRank);
 
-    
-    function checkPasswords() {
-      const same = el("password").value === el("confirm_password").value;
-      el("confirm_password").setCustomValidity(same ? "" : "Passwords do not match.");
+    function isRankInList(rank) {
+      const options = document.getElementById("rankList").options;
+      for (let i = 0; i < options.length; i++) {
+        if (options[i].value == rank) {
+          return true;
+        }
+      }
+      return false;
     }
-    el("password").addEventListener("input", checkPasswords);
-    el("confirm_password").addEventListener("input", checkPasswords);
 
-    
-    el("togglePassword").addEventListener("click", () => {
-      const show = el("password").type === "password";
-      el("password").type = el("confirm_password").type = show ? "text" : "password";
-      el("togglePassword").classList.toggle("showing", show);
-      el("togglePassword").setAttribute("aria-label", show ? "Hide passwords" : "Show passwords");
+    document.getElementById("birthdate").max = new Date().toLocaleDateString("en-CA");
+
+    document.getElementById("togglePassword").addEventListener("click", function () {
+      const password = document.getElementById("password");
+      const confirmPassword = document.getElementById("confirm_password");
+      const button = document.getElementById("togglePassword");
+
+      if (password.type == "password") {
+        password.type = "text";
+        confirmPassword.type = "text";
+        button.classList.add("showing");
+      } else {
+        password.type = "password";
+        confirmPassword.type = "password";
+        button.classList.remove("showing");
+      }
     });
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      el("registerButton").disabled = true;
-      showMessage("Creating account...");
+    document.getElementById("registerForm").addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const firstName = document.getElementById("first_name").value.trim();
+      const middleName = document.getElementById("middle_name").value.trim();
+      const lastName = document.getElementById("last_name").value.trim();
+      const birthdate = document.getElementById("birthdate").value;
+      const gender = document.getElementById("gender").value;
+      const rank = document.getElementById("rank").value.trim();
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const email = document.getElementById("email").value.trim();
+      const contactNo = document.getElementById("contact_no").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirm_password").value;
+
+      if (!isRankInList(rank)) {
+        showMessage("Choose a rank from the list.", "error");
+        return;
+      }
+
+      if (password != confirmPassword) {
+        showMessage("Passwords do not match.", "error");
+        return;
+      }
+
+      registerButton.disabled = true;
+      showMessage("Creating account...", "");
+
       let user = null;
 
       try {
-        ({ user } = await createUserWithEmailAndPassword(auth, val("email"), el("password").value));
+        const result = await createUserWithEmailAndPassword(auth, email, password);
+        user = result.user;
 
         await setDoc(doc(db, "users", user.uid), {
-          first_name: val("first_name"),
-          middle_name: val("middle_name"),
-          last_name: val("last_name"),
-          birthdate: val("birthdate"),
-          gender: val("gender"),
-          rank: val("rank"),
-          email: user.email,
-          contact_no: val("contact_no"),
-          address: val("address"),
-          requested_role: form.elements.role.value,
+          first_name: firstName,
+          middle_name: middleName,
+          last_name: lastName,
+          birthdate: birthdate,
+          gender: gender,
+          rank: rank,
+          email: email,
+          contact_no: contactNo,
+          address: address,
+          requested_role: role,
           role: "User",
           account_status: "Pending",
           created_at: serverTimestamp()
         });
+
+        await signOut(auth);
+        document.getElementById("registerForm").reset();
+        showMessage("Account created. You can sign in once the administrator approves it.", "success");
       } catch (error) {
         console.error(error);
-        
-        if (user) await deleteUser(user).catch(console.error);
-        showMessage(errors[error.code] || "Something went wrong. Please try again.", "error");
-        el("registerButton").disabled = false;
-        return;
+
+        if (user != null) {
+          try {
+            await deleteUser(user);
+          } catch (deleteError) {
+            console.error(deleteError);
+          }
+        }
+
+        showMessage(getErrorMessage(error.code), "error");
       }
 
-      await signOut(auth).catch(console.error);
-      form.reset();
-      el("registerButton").disabled = false;
-      showMessage("Account created. You can sign in once the administrator approves it.", "success");
+      registerButton.disabled = false;
     });
   </script>
 </body>
