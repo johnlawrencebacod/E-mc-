@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login</title>
-  <link href="https:
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="login-page">
 
   <section class="login-left">
-  <div class="login-brand">
-    <img class="login-logo" src="logoBFP.png" alt="Pasig Alert BFP logo">
-    <h1>Bureau of Fire Protection</h1>
-    <p class="login-city">Pasig City</p>
-    <p class="login-tagline">Fire and emergency response management system</p>
-  </div>
-</section>
+    <div class="login-brand">
+      <img class="login-logo" src="logoBFP.png" alt="Pasig Alert BFP logo">
+      <h1>Bureau of Fire Protection</h1>
+      <p class="login-city">Pasig City</p>
+      <p class="login-tagline">Fire and emergency response management system</p>
+    </div>
+  </section>
 
   <main class="login-right">
     <div class="login-card">
@@ -69,91 +69,118 @@
 
   <script type="module">
     import { auth, db } from "./firebase.js";
-    import {
-      signInWithEmailAndPassword,
-      signOut,
-      setPersistence,
-      browserLocalPersistence,
-      browserSessionPersistence,
-      sendPasswordResetEmail
-    } from "https:
-    import { doc, getDoc } from "https:
+    import { signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    const el = (id) => document.getElementById(id);
+    const message = document.getElementById("message");
+    const signInButton = document.getElementById("signInButton");
 
-    const errors = {
-      "auth/invalid-credential": "Incorrect email or password.",
-      "auth/user-not-found": "Incorrect email or password.",
-      "auth/wrong-password": "Incorrect email or password.",
-      "auth/invalid-email": "Enter a valid email address.",
-      "auth/user-disabled": "Account not found or inactive.",
-      "auth/too-many-requests": "Too many attempts. Please try again later.",
-      "auth/network-request-failed": "No connection. Check your internet and try again."
-    };
-
-    function showMessage(text, type = "") {
-      el("message").textContent = text;
-      el("message").className = `login-message ${type}`;
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "login-message " + type;
     }
 
-    function showError(error) {
-      console.error(error);
-      showMessage(errors[error.code] || "Something went wrong. Please try again.", "error");
+    function getErrorMessage(code) {
+      if (code == "auth/invalid-credential" || code == "auth/user-not-found" || code == "auth/wrong-password") {
+        return "Incorrect email or password.";
+      } else if (code == "auth/invalid-email") {
+        return "Enter a valid email address.";
+      } else if (code == "auth/user-disabled") {
+        return "Account not found or inactive.";
+      } else if (code == "auth/too-many-requests") {
+        return "Too many attempts. Please try again later.";
+      } else if (code == "auth/network-request-failed") {
+        return "No connection. Check your internet and try again.";
+      } else {
+        return "Something went wrong. Please try again.";
+      }
     }
 
-    
-    el("togglePassword").addEventListener("click", () => {
-      const show = el("password").type === "password";
-      el("password").type = show ? "text" : "password";
-      el("togglePassword").classList.toggle("showing", show);
-      el("togglePassword").setAttribute("aria-label", show ? "Hide password" : "Show password");
+    document.getElementById("togglePassword").addEventListener("click", function () {
+      const password = document.getElementById("password");
+      const button = document.getElementById("togglePassword");
+
+      if (password.type == "password") {
+        password.type = "text";
+        button.classList.add("showing");
+      } else {
+        password.type = "password";
+        button.classList.remove("showing");
+      }
     });
 
-    
-    el("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      el("signInButton").disabled = true;
-      showMessage("Logging in...");
+    document.getElementById("loginForm").addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const remember = document.getElementById("remember").checked;
+
+      signInButton.disabled = true;
+      showMessage("Logging in...", "");
 
       try {
-        await setPersistence(
-          auth,
-          el("remember").checked ? browserLocalPersistence : browserSessionPersistence
-        );
+        if (remember) {
+          await setPersistence(auth, browserLocalPersistence);
+        } else {
+          await setPersistence(auth, browserSessionPersistence);
+        }
 
-        const { user } = await signInWithEmailAndPassword(auth, el("email").value.trim(), el("password").value);
-        const profile = await getDoc(doc(db, "users", user.uid));
+        const result = await signInWithEmailAndPassword(auth, email, password);
+        const user = result.user;
+        const snapshot = await getDoc(doc(db, "users", user.uid));
 
-        if (!profile.exists() || profile.data().account_status !== "Active") {
+        if (!snapshot.exists()) {
           await signOut(auth);
           showMessage("Account not found or inactive.", "error");
+          signInButton.disabled = false;
           return;
         }
 
-        window.location.href = profile.data().role === "Administrator" ? "admin.php" : "dashboard.php";
+        const profile = snapshot.data();
+
+        if (profile.account_status != "Active") {
+          await signOut(auth);
+          showMessage("Account not found or inactive.", "error");
+          signInButton.disabled = false;
+          return;
+        }
+
+        localStorage.setItem("profileName", profile.first_name + " " + profile.last_name);
+        localStorage.setItem("profileRole", profile.role);
+        localStorage.setItem("welcome", "Welcome, " + profile.first_name + "!");
+
+        if (profile.role == "Administrator") {
+          window.location.href = "admin.php";
+        } else {
+          window.location.href = "dashboard.php";
+        }
       } catch (error) {
-        if (auth.currentUser) await signOut(auth).catch(console.error);
-        showError(error);
-      } finally {
-        el("signInButton").disabled = false;
+        console.error(error);
+        await signOut(auth);
+        showMessage(getErrorMessage(error.code), "error");
+        signInButton.disabled = false;
       }
     });
 
-    
-    el("forgotPassword").addEventListener("click", async () => {
-      if (!el("email").value.trim() || !el("email").reportValidity()) {
+    document.getElementById("forgotPassword").addEventListener("click", async function () {
+      const email = document.getElementById("email").value.trim();
+
+      if (email == "") {
         showMessage("Enter your email first, then click Forgot password.", "error");
-        el("email").focus();
         return;
       }
 
-      const sent = "If this email has an account, a reset link has been sent.";
       try {
-        await sendPasswordResetEmail(auth, el("email").value.trim());
-        showMessage(sent, "success");
+        await sendPasswordResetEmail(auth, email);
+        showMessage("If this email has an account, a reset link has been sent.", "success");
       } catch (error) {
-        if (error.code === "auth/user-not-found") showMessage(sent, "success");
-        else showError(error);
+        console.error(error);
+        if (error.code == "auth/user-not-found") {
+          showMessage("If this email has an account, a reset link has been sent.", "success");
+        } else {
+          showMessage(getErrorMessage(error.code), "error");
+        }
       }
     });
   </script>
