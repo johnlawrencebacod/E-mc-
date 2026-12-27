@@ -4,12 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard | Puksa</title>
-  <link href="https:
-  <link rel="stylesheet" href="AdminDashboard.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="AdminDashboard.css?v=2">
 </head>
 <body class="admin-page">
 
-  
   <svg class="icon-sprite" aria-hidden="true">
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10l7 4 4 7z"/><path d="m21 3-11 11"/></symbol>
@@ -38,12 +37,9 @@
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H4V3h5M15 7l5 5-5 5M20 12H9"/></symbol>
   </svg>
 
-  <p class="page-status" id="pageStatus" role="status">Checking your account...</p>
+  <div class="admin-app">
 
-  <div class="admin-app" id="adminApp" hidden>
-
-    
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar">
       <div class="brand">
         <span class="brand-logo">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -57,9 +53,9 @@
         </div>
       </div>
 
-      <nav aria-label="Main menu">
+      <nav>
         <h2>Operations</h2>
-        <a href="admin.php" class="active" aria-current="page"><svg><use href="#i-grid"/></svg>Dashboard<svg class="arrow"><use href="#i-right"/></svg></a>
+        <a href="admin.php" class="active"><svg><use href="#i-grid"/></svg>Dashboard<svg class="arrow"><use href="#i-right"/></svg></a>
         <a href="#"><svg><use href="#i-send"/></svg>Dispatch</a>
         <a href="#"><svg><use href="#i-flame"/></svg>Incidents</a>
         <a href="#"><svg><use href="#i-phone"/></svg>Call monitoring</a>
@@ -95,22 +91,21 @@
 
     <div class="main-area">
 
-      
       <header class="topbar">
-        <button type="button" class="icon-button menu-button" id="menuButton" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+        <button type="button" class="icon-button menu-button" id="menuButton" aria-label="Open menu">
           <svg><use href="#i-menu"/></svg>
         </button>
 
-        <form class="search" id="searchForm" role="search">
+        <form class="search" id="searchForm">
           <svg><use href="#i-search"/></svg>
-          <input type="search" id="searchInput" placeholder="Search incidents, units, personnel" aria-label="Search incidents, units, personnel">
+          <input type="search" placeholder="Search incidents, units, personnel">
         </form>
 
         <div class="topbar-right">
           <span class="clock"><svg><use href="#i-clock"/></svg><span id="clock"></span></span>
           <span class="shift"><svg><use href="#i-shield"/></svg>Shift B</span>
 
-          <button type="button" class="new-incident" id="newIncident" aria-label="New incident">
+          <button type="button" class="new-incident" aria-label="New incident">
             <svg><use href="#i-plus"/></svg><span>New incident</span>
           </button>
 
@@ -119,7 +114,7 @@
           </button>
 
           <div class="profile">
-            <button type="button" class="profile-button" id="profileButton" aria-label="Profile menu" aria-controls="profileMenu" aria-expanded="false">
+            <button type="button" class="profile-button" id="profileButton" aria-label="Profile menu">
               <span class="avatar"><svg><use href="#i-user"/></svg></span>
               <span class="profile-text">
                 <strong id="profileName"></strong>
@@ -134,7 +129,6 @@
         </div>
       </header>
 
-      
       <main class="content">
         <h1>Dashboard</h1>
         <p id="welcome"></p>
@@ -142,7 +136,6 @@
     </div>
   </div>
 
-  
   <script>
     function showTime() {
       const now = new Date();
@@ -151,77 +144,85 @@
     }
 
     showTime();
-    setInterval(showTime, 1000); 
+    setInterval(showTime, 1000);
+
+    document.getElementById("profileName").textContent = localStorage.getItem("profileName");
+    document.getElementById("profileRole").textContent = localStorage.getItem("profileRole");
+    document.getElementById("welcome").textContent = localStorage.getItem("welcome");
   </script>
 
- 
   <script type="module">
     import { auth, db } from "./firebase.js";
-    import { onAuthStateChanged, signOut } from "https:
-    import { doc, getDoc } from "https:
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    const el = (id) => document.getElementById(id);
-
-    
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        window.location.replace("login.php");
+    onAuthStateChanged(auth, async function (user) {
+      if (user == null) {
+        localStorage.clear();
+        window.location.href = "login.php";
         return;
       }
 
       try {
         const snapshot = await getDoc(doc(db, "users", user.uid));
-        const profile = snapshot.exists() ? snapshot.data() : null;
 
-        if (!profile || profile.account_status !== "Active") {
+        if (!snapshot.exists()) {
           await signOut(auth);
           return;
         }
-        if (profile.role !== "Administrator") {
-          window.location.replace("dashboard.php");
+
+        const profile = snapshot.data();
+
+        if (profile.account_status != "Active") {
+          await signOut(auth);
           return;
         }
 
-        el("profileName").textContent =
-          [profile.first_name, profile.last_name].filter(Boolean).join(" ") || user.email;
-        el("profileRole").textContent = profile.role;
-        el("welcome").textContent = `Welcome, ${profile.first_name || "Administrator"}!`;
-        el("pageStatus").hidden = true;
-        el("adminApp").hidden = false;
+        if (profile.role != "Administrator") {
+          window.location.href = "dashboard.php";
+          return;
+        }
+
+        document.getElementById("profileName").textContent = profile.first_name + " " + profile.last_name;
+        document.getElementById("profileRole").textContent = profile.role;
+        document.getElementById("welcome").textContent = "Welcome, " + profile.first_name + "!";
+
+        localStorage.setItem("profileName", profile.first_name + " " + profile.last_name);
+        localStorage.setItem("profileRole", profile.role);
+        localStorage.setItem("welcome", "Welcome, " + profile.first_name + "!");
       } catch (error) {
         console.error(error);
-        el("pageStatus").textContent = "Your account could not be checked. Refresh the page to try again.";
       }
     });
 
-    
-    function setProfileMenu(open) {
-      el("profileMenu").hidden = !open;
-      el("profileButton").setAttribute("aria-expanded", open);
-    }
-    el("profileButton").addEventListener("click", () => setProfileMenu(el("profileMenu").hidden));
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".profile")) setProfileMenu(false);
+    const profileMenu = document.getElementById("profileMenu");
+
+    document.getElementById("profileButton").addEventListener("click", function () {
+      profileMenu.hidden = !profileMenu.hidden;
     });
-    el("signOutButton").addEventListener("click", () => signOut(auth).catch(console.error));
 
-    
-    function setSidebar(open) {
-      document.body.classList.toggle("sidebar-open", open);
-      el("menuButton").setAttribute("aria-expanded", open);
-    }
-    el("menuButton").addEventListener("click", () => setSidebar(true));
-    el("overlay").addEventListener("click", () => setSidebar(false));
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        setProfileMenu(false);
-        setSidebar(false);
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".profile")) {
+        profileMenu.hidden = true;
       }
     });
 
-    
-    el("searchForm").addEventListener("submit", (e) => e.preventDefault());
+    document.getElementById("signOutButton").addEventListener("click", function () {
+      localStorage.clear();
+      signOut(auth);
+    });
+
+    document.getElementById("menuButton").addEventListener("click", function () {
+      document.body.classList.add("sidebar-open");
+    });
+
+    document.getElementById("overlay").addEventListener("click", function () {
+      document.body.classList.remove("sidebar-open");
+    });
+
+    document.getElementById("searchForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+    });
   </script>
 </body>
 </html>
